@@ -1,0 +1,12 @@
+Remove deprecated OpenSSL library calls
+--- a/src/cli_common.c
++++ b/src/cli_common.c
+@@ -203,7 +203,7 @@ ssize_t cliWriteConn(valkeyContext *c, c
+ /* Wrapper around OpenSSL (libssl and libcrypto) initialisation
+  */
+ int cliSecureInit(void) {
+-#ifdef USE_OPENSSL
++#ifdef FALSE
+     ERR_load_crypto_strings();
+     SSL_load_error_strings();
+     SSL_library_init();
